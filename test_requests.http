@@ -1,0 +1,188 @@
+### BASE URL
+@base_url = http://127.0.0.1:8000
+
+### 1. اصلی‌ها
+GET {{base_url}}/
+Accept: application/json
+
+###
+GET {{base_url}}/info
+Accept: application/json
+
+### 2. Path Parameters - کاربران
+GET {{base_url}}/api/v1/users/123
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/users/456/posts/789
+Accept: application/json
+
+### 3. Path Parameters - مدل‌ها
+GET {{base_url}}/api/v1/models/alexnet
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/models/resnet
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/models/lenet
+Accept: application/json
+
+### 4. Path + Query Parameters - آیتم‌ها
+GET {{base_url}}/api/v1/items/test-item
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/items/test-item?q=search
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/items/test-item?q=search&short=true
+Accept: application/json
+
+### 5. Path Parameters - فایل‌ها
+GET {{base_url}}/api/v1/files/simple.txt
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/files/home/user/documents/report.pdf
+Accept: application/json
+
+### 6. Query Parameters - آیتم‌ها
+GET {{base_url}}/api/v1/items/
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/items/?skip=5
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/items/?skip=10&limit=5
+Accept: application/json
+
+### 7. Query Parameters - کاربران
+GET {{base_url}}/api/v1/users/
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/users/?age=25
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/users/?city=tehran
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/users/?age=30&city=shiraz
+Accept: application/json
+
+### 8. Query Parameters - محصولات
+GET {{base_url}}/api/v1/products/
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/products/?in_stock=true
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/products/?on_sale=true
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/products/?in_stock=true&on_sale=true
+Accept: application/json
+
+### 9. Query Parameters - سفارشات کاربر
+GET {{base_url}}/api/v1/users/123/orders/
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/users/123/orders/?status=pending
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/users/123/orders/?page=2&per_page=10
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/users/123/orders/?status=completed&page=1&per_page=5
+Accept: application/json
+
+### 10. HTTP Methods - GET کاربران
+GET {{base_url}}/api/v1/users/1
+Accept: application/json
+
+###
+GET {{base_url}}/api/v1/users/
+Accept: application/json
+
+### 11. HTTP Methods - POST ایجاد کاربر
+POST {{base_url}}/api/v1/users/
+Content-Type: application/json
+
+{
+  "name": "علی محمدی",
+  "email": "ali@example.com",
+  "age": 25
+}
+
+###
+POST {{base_url}}/api/v1/users/
+Content-Type: application/json
+
+{
+  "name": "فاطمه احمدی",
+  "email": "fatemeh@example.com"
+}
+
+### 12. HTTP Methods - PUT به‌روزرسانی کامل
+PUT {{base_url}}/api/v1/users/1
+Content-Type: application/json
+
+{
+  "name": "علی کریمی",
+  "email": "ali.karimi@example.com",
+  "age": 26
+}
+
+### 13. HTTP Methods - PATCH به‌روزرسانی جزئی
+PATCH {{base_url}}/api/v1/users/1
+Content-Type: application/json
+
+{
+  "age": 27
+}
+
+###
+PATCH {{base_url}}/api/v1/users/2
+Content-Type: application/json
+
+{
+  "name": "فاطمه رضایی",
+  "email": "fatemeh.rezaei@example.com"
+}
+
+### 14. HTTP Methods - DELETE حذف کاربر
+DELETE {{base_url}}/api/v1/users/1
+Accept: application/json
+
+###
+DELETE {{base_url}}/api/v1/users/999
+Accept: application/json
+
+### 15. تست خطاها - کاربر ناموجود
+GET {{base_url}}/api/v1/users/999
+Accept: application/json
+
+### 16. تست خطاها - مدل نامعتبر
+GET {{base_url}}/api/v1/models/invalid-model
+Accept: application/json
+
+### 17. تست validation - آیتم ID خیلی کوتاه
+GET {{base_url}}/api/v1/items/a
+Accept: application/json
+
+### 18. تست validation - کاربر ID منفی
+GET {{base_url}}/api/v1/users/-5
+Accept: application/json
